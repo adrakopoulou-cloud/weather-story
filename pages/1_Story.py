@@ -1,5 +1,6 @@
 import streamlit as st
 import altair as alt
+from charts.charts import chart_avg_precip_by_month
 from utils.io import load_weather
 from charts.charts import (
     base_theme,
@@ -38,3 +39,10 @@ st.header("4) Precipitation vs temperature")
 st.write("We wish to test a plausible explanation: are the warmest days also the driest (or not)?")
 st.altair_chart(chart_explain_precip_vs_temp(df), use_container_width=True)
 st.caption("Takeaway: The relationship is noisy — precipitation alone does not explain extreme heat, motivating more fine-grained exploration.")
+
+
+
+st.header("Seasonal precipitation baseline")
+st.write("A quick baseline: average precipitation by month.")
+st.altair_chart(chart_avg_precip_by_month(df), use_container_width=True)
+st.caption("Takeaway: precipitation is seasonal—some months are consistently wetter.")
